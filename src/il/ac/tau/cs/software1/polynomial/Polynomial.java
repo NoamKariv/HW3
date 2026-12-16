@@ -89,7 +89,25 @@ public class Polynomial {
 	 */
 	public Polynomial adds(Polynomial polynomial) {
 		// TODO (Question 3): implement
-		return null;
+		if (this.getDegree() > polynomial.getDegree()) {
+			double[] copy = new double[this.coeffs.length];
+			for (int i = 0; i < this.coeffs.length; i++) {
+				copy[i] = this.coeffs[i] + polynomial.getCoefficient(i);
+			}
+			Polynomial p = new Polynomial(copy);
+			return p;
+		}
+		else {
+			double[] copy = new double[polynomial.getDegree() + 1];
+			for (int j = 0; j < this.getDegree() + 1; j++) {
+				copy[j] = this.coeffs[j] + polynomial.getCoefficient(j);
+			}
+			for (int k = this.getDegree() + 1; k < polynomial.getDegree() + 1; k++) {
+				copy[k] = polynomial.getCoefficient(k);
+			}
+			Polynomial p = new Polynomial(copy);
+			return p;
+		}
 	}
 
 	/*
@@ -99,7 +117,12 @@ public class Polynomial {
 	 */
 	public Polynomial multiply(double a) {
 		// TODO (Question 3): implement
-		return null;
+		double[] copy = new double[this.coeffs.length];
+		for (int i = 0; i < this.coeffs.length; i++){
+			copy[i] = this.coeffs[i] * a;
+		}
+		Polynomial p = new Polynomial(copy);
+		return p;
 	}
 
 	/*
