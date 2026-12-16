@@ -130,7 +130,11 @@ public class Polynomial {
 	 */
 	public double computePolynomial(double x) {
 		// TODO (Question 4): implement
-		return 0.0;
+		double value = 0.0;
+		for (int i = 0; i < this.coeffs.length; i++) {
+			value += this.coeffs[i] * Math.pow(x, i);
+		}
+		return value;
 	}
 
 	/*
