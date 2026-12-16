@@ -146,7 +146,12 @@ public class Polynomial {
 	 */
 	public Polynomial getFirstDerivation() {
 		// TODO (Question 5): implement
-		return null;
+		double[] copy = new double[this.coeffs.length];
+		for (int i = 1; i < this.coeffs.length; i++) {
+			copy[i-1] = i * this.coeffs[i];
+		}
+		Polynomial p = new Polynomial(copy);
+		return p;
 	}
 
 	/*
