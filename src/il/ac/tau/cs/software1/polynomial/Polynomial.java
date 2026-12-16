@@ -69,6 +69,17 @@ public class Polynomial {
 	 */
 	public void setCoefficient(int n, double c) {
 		// TODO (Question 2): implement
+		if (this.coeffs.length > n) {
+			this.coeffs[n] = c;
+		}
+		else {
+			double[] copy = new double[n+1];
+			for (int i = 0; i < this.coeffs.length; i ++) {
+				copy[i] = this.coeffs[i];
+			}
+			copy[n] = c;
+			this.coeffs = copy;
+		}
 	}
 
 	/*
