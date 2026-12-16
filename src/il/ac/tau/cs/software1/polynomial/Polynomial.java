@@ -161,6 +161,9 @@ public class Polynomial {
 	 */
 	public boolean isExtrema(double x) {
 		// TODO (Question 6): implement
+		if (this.getFirstDerivation().computePolynomial(x) == 0 && this.getFirstDerivation().getFirstDerivation().computePolynomial(x) != 0) {
+			return true;
+		}
 		return false;
 	}
 }
